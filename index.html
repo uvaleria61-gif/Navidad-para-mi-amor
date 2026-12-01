@@ -286,7 +286,22 @@ message.appendChild(content);
       message.appendChild(game);
     }
 
-    document.getElementById("modal").style.display = "flex";
+   const envelopeArea = document.getElementById("envelopeArea");
+const closeButton = document.querySelector(".close");
+
+if (i === 1) {
+  envelopeArea.style.display = "block";
+  title.style.display = "none";
+  message.style.display = "none";
+  closeButton.style.display = "none";
+} else {
+  envelopeArea.style.display = "none";
+  title.style.display = "block";
+  message.style.display = "block";
+  closeButton.style.display = "inline-block";
+}
+
+document.getElementById("modal").style.display = "flex";
   };
 
   calendar.appendChild(button);
