@@ -118,6 +118,55 @@ footer {
   color: #806b91;
   font-size: 14px;
 }
+  /* SOBRE DEL DIA 1 */
+.envelope-container {
+  display: flex;
+  justify-content: center;
+  margin: 25px auto;
+  perspective: 800px;
+}
+
+.envelope {
+  position: relative;
+  width: 240px;
+  height: 155px;
+  background: #e9c8d5;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #b69bbd55;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5dce5;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "💛";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  z-index: 4;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope-hint {
+  color: #a184b5;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 12px;
+}
 </style>
 </head>
 
@@ -137,7 +186,12 @@ footer {
 
 <div class="modal" id="modal">
   <div class="modal-content">
-    <div style="font-size:30px">♡</div>
+   <div id="envelopeArea">
+  <div class="envelope-container">
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+  </div>
+  <div class="envelope-hint">Toca el sobre para abrir tu carta 💌</div>
+</div>
     <h2 id="title"></h2>
     <p id="message"></p>
     <button class="close" onclick="closeModal()">Cerrar ♡</button>
