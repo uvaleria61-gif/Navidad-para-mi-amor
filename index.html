@@ -144,7 +144,7 @@ footer {
 
 <script>
 const surprises = [
-  "💌 Día 1: Una carta para recordarte lo especial que eres para mí. Desde que llegaste a mi vida, muchas cosas son más bonitas.",
+  "💌 Día 1: Para mi niña bonita… \n\nSi estás leyendo esto, significa que hoy abriste la primera parte de algo que preparé para ti. Y aunque quizás parezca una pequeña sorpresa, detrás de cada uno de estos días hay un pedacito de mí, de lo que siento por ti y de las ganas que tengo de hacerte sonreír.\n\nQuise que este diciembre fuera un poquito diferente, que no fuera tan comun a los otros, sino de encontrar, cada día, una razón para recordarte lo especial que eres para mí.\n\nQuizás no siempre encuentre las palabras exactas para explicarte lo importante e indispensable que eres para mi, pero quiero que nunca dudes de que me hace feliz tenerte en mi vida. Me gusta saber que existes, que eres tú, con tus ocurrencias, tu manera de ser, tus días buenos, tus días difíciles y todo eso que te hace ser tan increíblemente tú.\n\nDurante estos 24 días quiero regalarte pequeñas sorpresas, recuerdos, palabras, canciones y cositas que espero te hagan sentir un poquito de todo el amor que te tengo.\n\nNo sé qué nos traerá cada día, ni cuántas cosas aun nos faltan por vivir, pero sí sé que hoy quise empezar haciendote esto.\n\nBienvenida a tu mini calendario de adviento, mi amor. Te amo muchísimo. 💛",
   "📸 Día 2: Una de mis fotos favoritas contigo. Porque hay momentos que quisiera guardar para siempre.",
   "🎵 Día 3: Una canción que me hace pensar en ti. Escúchala y recuerda que siempre hay un pedacito de mí en ella.",
   "💗 Día 4: Reto de amor: dime tres cosas que te gustan de nosotros y yo te diré tres que amo de ti.",
@@ -194,8 +194,20 @@ for (let i = 1; i <= 24; i++) {
     message.innerHTML = "";
 
     const content = document.createElement("p");
-    content.textContent = surprises[i - 1];
-    message.appendChild(content);
+content.textContent = surprises[i - 1];
+
+if (i === 1) {
+  content.style.whiteSpace = "pre-line";
+  content.style.textAlign = "left";
+  content.style.lineHeight = "1.9";
+  content.style.padding = "20px";
+  content.style.background = "#fffaf0";
+  content.style.borderRadius = "15px";
+  content.style.color = "#70543e";
+  content.style.fontSize = "16px";
+}
+
+message.appendChild(content);
 
     if (i === 2) {
       const photo = document.createElement("img");
