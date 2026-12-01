@@ -307,7 +307,23 @@ document.getElementById("modal").style.display = "flex";
   calendar.appendChild(button);
 }
 
-function closeModal() {
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const envelopeArea = document.getElementById("envelopeArea");
+  const title = document.getElementById("title");
+  const message = document.getElementById("message");
+  const closeButton = document.querySelector(".close");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    envelopeArea.style.display = "none";
+    title.style.display = "block";
+    message.style.display = "block";
+    closeButton.style.display = "inline-block";
+  }, 900);
+}
+  function closeModal() {
   document.getElementById("modal").style.display = "none";
 }
 </script>
