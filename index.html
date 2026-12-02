@@ -354,10 +354,9 @@ if (i === 2) {
   });
 
   revealButton.onclick = () => {
-    content.style.display = "block";
-    revealButton.style.display = "none";
-    scratchArea.style.display = "block";
-  };
+  revealButton.style.display = "none";
+  scratchArea.style.display = "block";
+};
 
   scratchArea.appendChild(photo);
   scratchArea.appendChild(canvas);
@@ -366,8 +365,8 @@ if (i === 2) {
   cover.appendChild(revealButton);
   cover.appendChild(scratchArea);
 
-  message.appendChild(cover);
-  content.style.display = "none";
+    message.appendChild(cover);
+  content.style.display = "block";
 }
 
     if (i === 4 || i === 9 || i === 15 || i === 19) {
