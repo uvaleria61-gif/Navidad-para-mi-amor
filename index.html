@@ -266,50 +266,105 @@ if (i === 1) {
 
 message.appendChild(content);
 
-  if (i === 2) {
+if (i === 2) {
   const cover = document.createElement("div");
   cover.style.textAlign = "center";
 
-  const heading = document.createElement("h3");
-  heading.textContent = "Un pedacito de nuestra historia 💛";
-  heading.style.color = "#a184b5";
+  const revealButton = document.createElement("button");
+  revealButton.textContent = "💛 Descubrir nuestra historia";
+
+  const scratchArea = document.createElement("div");
+  scratchArea.style.display = "none";
+  scratchArea.style.position = "relative";
+  scratchArea.style.width = "100%";
+  scratchArea.style.marginTop = "20px";
 
   const photo = document.createElement("img");
   photo.src = "fotos/Historia.png";
   photo.alt = "Nuestra historia juntos";
   photo.style.width = "100%";
   photo.style.borderRadius = "15px";
-  photo.style.cursor = "pointer";
-  photo.style.transition = "transform 0.4s";
+  photo.style.display = "block";
+
+  const canvas = document.createElement("canvas");
+  canvas.style.position = "absolute";
+  canvas.style.top = "0";
+  canvas.style.left = "0";
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
+  canvas.style.borderRadius = "15px";
+  canvas.style.touchAction = "none";
+  canvas.style.cursor = "crosshair";
 
   const hint = document.createElement("p");
-  hint.textContent = "Toca nuestra foto para descubrir el recuerdo ♡";
+  hint.textContent = "✨ ¡Raspa aquí para descubrir nuestros recuerdos! ✨";
   hint.style.color = "#a184b5";
   hint.style.fontStyle = "italic";
 
-  photo.onclick = () => {
-    photo.style.transform =
-      photo.style.transform === "scale(1.04)"
-        ? "scale(1)"
-        : "scale(1.04)";
+  photo.onload = () => {
+    canvas.width = photo.clientWidth;
+    canvas.height = photo.clientHeight;
+
+    const ctx = canvas.getContext("2d");
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, "#e9c8d5");
+    gradient.addColorStop(1, "#cbb6df");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Nuestra historia 💛", canvas.width / 2, canvas.height / 2);
+    ctx.font = "14px Arial";
+    ctx.fillText("Raspa para descubrirla", canvas.width / 2, canvas.height / 2 + 30);
   };
 
-  const revealButton = document.createElement("button");
-  revealButton.textContent = "💌 Quiero contarte algo...";
-  revealButton.style.marginTop = "15px";
+  let scratching = false;
+  const ctx = canvas.getContext("2d");
+
+  function scratch(e) {
+    if (!scratching) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    scratching = true;
+    canvas.setPointerCapture(e.pointerId);
+    scratch(e);
+  });
+
+  canvas.addEventListener("pointermove", scratch);
+
+  canvas.addEventListener("pointerup", () => {
+    scratching = false;
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    scratching = false;
+  });
 
   revealButton.onclick = () => {
-    heading.style.display = "none";
-    photo.style.display = "none";
-    hint.style.display = "none";
-    revealButton.style.display = "none";
     content.style.display = "block";
+    revealButton.style.display = "none";
+    scratchArea.style.display = "block";
   };
 
-  cover.appendChild(heading);
-  cover.appendChild(photo);
-  cover.appendChild(hint);
+  scratchArea.appendChild(photo);
+  scratchArea.appendChild(canvas);
+  scratchArea.appendChild(hint);
+
   cover.appendChild(revealButton);
+  cover.appendChild(scratchArea);
 
   message.appendChild(cover);
   content.style.display = "none";
