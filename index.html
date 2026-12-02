@@ -167,6 +167,144 @@ footer {
   font-size: 14px;
   margin-top: 12px;
 }
+  
+/* RADIO DANEY - DIA 3 */
+
+.radio-scene {
+  padding: 25px 12px;
+  background: linear-gradient(135deg, #fff0e9, #f8dce5, #fcebd5);
+  border-radius: 22px;
+  text-align: center;
+}
+
+.radio-title {
+  color: #a66b78;
+  font-size: 23px;
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+}
+
+.radio-subtitle {
+  color: #a18483;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.radio-body {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  padding: 22px 15px 20px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fce5e8, #e9b8c5, #f8dce0);
+  border: 3px solid #d9ad80;
+  box-shadow:
+    0 12px 25px #a66b7840,
+    inset 0 3px 8px #ffffff;
+}
+
+.radio-top {
+  color: #ad795d;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.radio-display {
+  position: relative;
+  padding: 18px 8px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #593b3b, #291e25);
+  border: 3px solid #d5a76e;
+  color: #ffdc9d;
+  box-shadow: inset 0 0 15px #00000080;
+}
+
+.radio-frequency {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #ffca75;
+}
+
+.radio-name {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  margin-top: 8px;
+  color: #ffe1b0;
+}
+
+.radio-message {
+  font-size: 11px;
+  margin-top: 8px;
+  color: #f8d9c0;
+}
+
+.radio-heart {
+  font-size: 35px;
+  color: #ffd58a;
+  text-shadow: 0 0 15px #ffbd58;
+  margin: 12px;
+  animation: radioGlow 1.8s infinite alternate;
+}
+
+.radio-controls {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.radio-knob {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 4px solid #d9ad80;
+  background: radial-gradient(circle, #ffe8b8, #bd8554, #8f583d);
+  box-shadow: 0 4px 8px #704b3d66, inset 0 2px 5px #fff4d6;
+}
+
+.radio-center {
+  color: #b47a67;
+  font-size: 30px;
+}
+
+.radio-speaker {
+  height: 8px;
+  width: 65%;
+  margin: 16px auto 0;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #b98483 0px,
+    #b98483 3px,
+    #f7d5d8 3px,
+    #f7d5d8 6px
+  );
+}
+
+.radio-caption {
+  color: #986e78;
+  font-size: 13px;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+@keyframes radioGlow {
+  from {
+    opacity: .7;
+    transform: scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
 </style>
 </head>
 
@@ -404,6 +542,89 @@ if (i === 2) {
   message.appendChild(firstButton);
   message.appendChild(storyButton);
   message.appendChild(scratchArea);
+}
+
+    
+if (i === 3) {
+  content.style.display = "none";
+
+  const radioScene = document.createElement("div");
+  radioScene.className = "radio-scene";
+
+  const heading = document.createElement("div");
+  heading.className = "radio-title";
+  heading.textContent = "Una señal para ti ♡";
+
+  const subtitle = document.createElement("div");
+  subtitle.className = "radio-subtitle";
+  subtitle.textContent = "Hoy tenemos una transmisión muy especial...";
+
+  const radio = document.createElement("div");
+  radio.className = "radio-body";
+
+  const top = document.createElement("div");
+  top.className = "radio-top";
+  top.textContent = "EXCLUSIVE LOVE RADIO";
+
+  const display = document.createElement("div");
+  display.className = "radio-display";
+
+  const frequency = document.createElement("div");
+  frequency.className = "radio-frequency";
+  frequency.textContent = "14.02 FM";
+
+  const name = document.createElement("div");
+  name.className = "radio-name";
+  name.textContent = "Radio Daney";
+
+  const stationMessage = document.createElement("div");
+  stationMessage.className = "radio-message";
+  stationMessage.textContent = "TRANSMITIENDO EXCLUSIVAMENTE PARA TI";
+
+  const heart = document.createElement("div");
+  heart.className = "radio-heart";
+  heart.textContent = "♥";
+
+  const controls = document.createElement("div");
+  controls.className = "radio-controls";
+
+  const leftKnob = document.createElement("div");
+  leftKnob.className = "radio-knob";
+
+  const center = document.createElement("div");
+  center.className = "radio-center";
+  center.textContent = "♡";
+
+  const rightKnob = document.createElement("div");
+  rightKnob.className = "radio-knob";
+
+  const speaker = document.createElement("div");
+  speaker.className = "radio-speaker";
+
+  const caption = document.createElement("div");
+  caption.className = "radio-caption";
+  caption.textContent = "Una frecuencia, una voz y alguien muy especial.";
+
+  display.appendChild(frequency);
+  display.appendChild(name);
+  display.appendChild(stationMessage);
+
+  controls.appendChild(leftKnob);
+  controls.appendChild(center);
+  controls.appendChild(rightKnob);
+
+  radio.appendChild(top);
+  radio.appendChild(display);
+  radio.appendChild(heart);
+  radio.appendChild(controls);
+  radio.appendChild(speaker);
+
+  radioScene.appendChild(heading);
+  radioScene.appendChild(subtitle);
+  radioScene.appendChild(radio);
+  radioScene.appendChild(caption);
+
+  message.appendChild(radioScene);
 }
 
     if (i === 4 || i === 9 || i === 15 || i === 19) {
