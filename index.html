@@ -638,7 +638,12 @@ tuneButton.textContent = "Gira la perilla para sintonizar ♫";
 tuneButton.style.color = "#986e78";
 tuneButton.style.fontSize = "13px";
 tuneButton.style.marginTop = "10px";
-
+const audio = document.createElement("audio");
+audio.controls = true;
+audio.preload = "metadata";
+audio.src = "https://raw.githubusercontent.com/uvaleria61-gif/Navidad-para-mi-amor/principal/audios/01-12-2026%2022.12.m4a";
+audio.style.width = "100%";
+audio.style.marginTop = "20px";
 rightKnob.onclick = () => {
   rightKnob.disabled = true;
   signal.textContent = "Buscando tu frecuencia...";
@@ -657,6 +662,8 @@ rightKnob.onclick = () => {
       signal.textContent = "♡ ¡Señal encontrada! ♡";
       tuneButton.textContent =
         "Tenemos algo muy especial para ti 💛";
+       audio.style.display = "block";
+  radioScene.appendChild(audio);
     }
   }, 250);
 };
