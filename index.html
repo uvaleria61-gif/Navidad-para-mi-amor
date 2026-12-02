@@ -266,12 +266,54 @@ if (i === 1) {
 
 message.appendChild(content);
 
-    if (i === 2) {
-      const photo = document.createElement("img");
-      photo.src = "fotos/Historia.png";
-      photo.alt = "Un recuerdo especial";
-      photo.style.width = "100%";
-      photo.style.borderRadius = "15px";
+  if (i === 2) {
+  const cover = document.createElement("div");
+  cover.style.textAlign = "center";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Un pedacito de nuestra historia 💛";
+  heading.style.color = "#a184b5";
+
+  const photo = document.createElement("img");
+  photo.src = "fotos/Historia.png";
+  photo.alt = "Nuestra historia juntos";
+  photo.style.width = "100%";
+  photo.style.borderRadius = "15px";
+  photo.style.cursor = "pointer";
+  photo.style.transition = "transform 0.4s";
+
+  const hint = document.createElement("p");
+  hint.textContent = "Toca nuestra foto para descubrir el recuerdo ♡";
+  hint.style.color = "#a184b5";
+  hint.style.fontStyle = "italic";
+
+  photo.onclick = () => {
+    photo.style.transform =
+      photo.style.transform === "scale(1.04)"
+        ? "scale(1)"
+        : "scale(1.04)";
+  };
+
+  const revealButton = document.createElement("button");
+  revealButton.textContent = "💌 Quiero contarte algo...";
+  revealButton.style.marginTop = "15px";
+
+  revealButton.onclick = () => {
+    heading.style.display = "none";
+    photo.style.display = "none";
+    hint.style.display = "none";
+    revealButton.style.display = "none";
+    content.style.display = "block";
+  };
+
+  cover.appendChild(heading);
+  cover.appendChild(photo);
+  cover.appendChild(hint);
+  cover.appendChild(revealButton);
+
+  message.appendChild(cover);
+  content.style.display = "none";
+}
       message.appendChild(photo);
     }
 
