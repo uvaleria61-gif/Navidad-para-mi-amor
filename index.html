@@ -626,6 +626,44 @@ rightKnob.style.color = "#704b3d";
   radio.appendChild(controls);
   radio.appendChild(speaker);
 
+const signal = document.createElement("div");
+signal.textContent = "Esperando señal...";
+signal.style.color = "#986e78";
+signal.style.fontSize = "13px";
+signal.style.marginTop = "15px";
+signal.style.fontWeight = "bold";
+
+const tuneButton = document.createElement("div");
+tuneButton.textContent = "Gira la perilla para sintonizar ♫";
+tuneButton.style.color = "#986e78";
+tuneButton.style.fontSize = "13px";
+tuneButton.style.marginTop = "10px";
+
+rightKnob.onclick = () => {
+  rightKnob.disabled = true;
+  signal.textContent = "Buscando tu frecuencia...";
+  frequency.textContent = ".... FM";
+
+  let attempts = 0;
+
+  const tuning = setInterval(() => {
+    attempts++;
+    frequency.textContent =
+      (Math.random() * 30 + 80).toFixed(2) + " FM";
+
+    if (attempts >= 12) {
+      clearInterval(tuning);
+      frequency.textContent = "14.02 FM";
+      signal.textContent = "♡ ¡Señal encontrada! ♡";
+      tuneButton.textContent =
+        "Tenemos algo muy especial para ti 💛";
+    }
+  }, 250);
+};
+
+radioScene.appendChild(signal);
+radioScene.appendChild(tuneButton);
+
   radioScene.appendChild(heading);
   radioScene.appendChild(subtitle);
   radioScene.appendChild(radio);
