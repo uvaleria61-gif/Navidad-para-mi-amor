@@ -377,7 +377,7 @@ for (let i = 1; i <= 24; i++) {
     today.getMonth() === 11 && today.getDate() >= i;
 
   button.disabled = !unlocked;
-  button.disabled = i !== 1;
+  button.disabled = i > 2;
 
   button.onclick = () => {
     const title = document.getElementById("title");
