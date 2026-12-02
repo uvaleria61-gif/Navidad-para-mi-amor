@@ -267,12 +267,17 @@ if (i === 1) {
 message.appendChild(content);
 
 
-if (i === 2) {
-  const cover = document.createElement("div");
-  cover.style.textAlign = "center";
 
-  const revealButton = document.createElement("button");
-  revealButton.textContent = "💛 Descubrir nuestra historia";
+if (i === 2) {
+  // Primera pantalla
+  content.style.display = "none";
+
+  const firstButton = document.createElement("button");
+  firstButton.textContent = "Primero presionar este 💛";
+
+  const storyButton = document.createElement("button");
+  storyButton.textContent = "Nuestra historia juntas 💛";
+  storyButton.style.display = "none";
 
   const scratchArea = document.createElement("div");
   scratchArea.style.display = "none";
@@ -280,13 +285,15 @@ if (i === 2) {
   scratchArea.style.width = "100%";
   scratchArea.style.marginTop = "20px";
 
+  // Fotografía
   const photo = document.createElement("img");
   photo.src = "fotos/Historia.png";
-  photo.alt = "Nuestra historia juntos";
+  photo.alt = "Nuestra historia juntas";
   photo.style.width = "100%";
-  photo.style.borderRadius = "15px";
   photo.style.display = "block";
+  photo.style.borderRadius = "15px";
 
+  // Capa para raspar
   const canvas = document.createElement("canvas");
   canvas.style.position = "absolute";
   canvas.style.top = "0";
@@ -297,13 +304,10 @@ if (i === 2) {
   canvas.style.touchAction = "none";
   canvas.style.cursor = "crosshair";
 
-  const hint = document.createElement("p");
-  hint.textContent = "✨ ¡Raspa aquí para descubrir nuestros recuerdos! ✨";
-  hint.style.color = "#a184b5";
-  hint.style.fontStyle = "italic";
-
-  let scratching = false;
   let ctx;
+  let scratching = false;
+  let scratchCount = 0;
+  let revealed = false;
 
   function prepareScratch() {
     const rect = photo.getBoundingClientRect();
@@ -322,29 +326,21 @@ if (i === 2) {
     gradient.addColorStop(0, "#e9c8d5");
     gradient.addColorStop(1, "#cbb6df");
 
-    ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
-    ctx.font = "bold 18px Arial";
+    ctx.font = "bold 20px Arial";
     ctx.fillText(
-      "Nuestra historia 💛",
+      "Raspa para descubrirla 💛",
       canvas.width / 2,
       canvas.height / 2
-    );
-
-    ctx.font = "14px Arial";
-    ctx.fillText(
-      "Raspa para descubrirla",
-      canvas.width / 2,
-      canvas.height / 2 + 30
     );
   }
 
   function scratch(e) {
-    if (!scratching || !ctx) return;
+    if (!scratching || !ctx || revealed) return;
 
     const rect = canvas.getBoundingClientRect();
 
@@ -353,8 +349,15 @@ if (i === 2) {
 
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(x, y, 25, 0, Math.PI * 2);
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
     ctx.fill();
+
+    scratchCount++;
+
+    if (scratchCount >= 35) {
+      revealed = true;
+      canvas.remove();
+    }
   }
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -373,8 +376,17 @@ if (i === 2) {
     scratching = false;
   });
 
-  revealButton.onclick = () => {
-    revealButton.style.display = "none";
+  // Primer botón: mostrar la historia
+  firstButton.onclick = () => {
+    firstButton.style.display = "none";
+    content.style.display = "block";
+    storyButton.style.display = "inline-block";
+  };
+
+  // Segundo botón: mostrar el raspa y gana
+  storyButton.onclick = () => {
+    content.style.display = "none";
+    storyButton.style.display = "none";
     scratchArea.style.display = "block";
 
     requestAnimationFrame(() => {
@@ -388,13 +400,10 @@ if (i === 2) {
 
   scratchArea.appendChild(photo);
   scratchArea.appendChild(canvas);
-  scratchArea.appendChild(hint);
 
-  cover.appendChild(revealButton);
-  cover.appendChild(scratchArea);
-
-  message.appendChild(cover);
-  content.style.display = "block";
+  message.appendChild(firstButton);
+  message.appendChild(storyButton);
+  message.appendChild(scratchArea);
 }
 
     if (i === 4 || i === 9 || i === 15 || i === 19) {
