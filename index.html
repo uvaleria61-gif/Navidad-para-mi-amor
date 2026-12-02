@@ -266,6 +266,7 @@ if (i === 1) {
 
 message.appendChild(content);
 
+
 if (i === 2) {
   const cover = document.createElement("div");
   cover.style.textAlign = "center";
@@ -301,39 +302,58 @@ if (i === 2) {
   hint.style.color = "#a184b5";
   hint.style.fontStyle = "italic";
 
-  photo.onload = () => {
-    canvas.width = photo.clientWidth;
-    canvas.height = photo.clientHeight;
+  let scratching = false;
+  let ctx;
 
-    const ctx = canvas.getContext("2d");
-    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  function prepareScratch() {
+    const rect = photo.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    canvas.width = Math.round(rect.width);
+    canvas.height = Math.round(rect.height);
+
+    ctx = canvas.getContext("2d");
+
+    const gradient = ctx.createLinearGradient(
+      0, 0, canvas.width, canvas.height
+    );
+
     gradient.addColorStop(0, "#e9c8d5");
     gradient.addColorStop(1, "#cbb6df");
 
+    ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.font = "bold 18px Arial";
-    ctx.fillText("Nuestra historia 💛", canvas.width / 2, canvas.height / 2);
-    ctx.font = "14px Arial";
-    ctx.fillText("Raspa para descubrirla", canvas.width / 2, canvas.height / 2 + 30);
-  };
+    ctx.fillText(
+      "Nuestra historia 💛",
+      canvas.width / 2,
+      canvas.height / 2
+    );
 
-  let scratching = false;
-  const ctx = canvas.getContext("2d");
+    ctx.font = "14px Arial";
+    ctx.fillText(
+      "Raspa para descubrirla",
+      canvas.width / 2,
+      canvas.height / 2 + 30
+    );
+  }
 
   function scratch(e) {
-    if (!scratching) return;
+    if (!scratching || !ctx) return;
 
     const rect = canvas.getBoundingClientRect();
+
     const x = (e.clientX - rect.left) * (canvas.width / rect.width);
     const y = (e.clientY - rect.top) * (canvas.height / rect.height);
 
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.arc(x, y, 25, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -354,9 +374,17 @@ if (i === 2) {
   });
 
   revealButton.onclick = () => {
-  revealButton.style.display = "none";
-  scratchArea.style.display = "block";
-};
+    revealButton.style.display = "none";
+    scratchArea.style.display = "block";
+
+    requestAnimationFrame(() => {
+      if (photo.complete && photo.naturalWidth > 0) {
+        prepareScratch();
+      } else {
+        photo.onload = prepareScratch;
+      }
+    });
+  };
 
   scratchArea.appendChild(photo);
   scratchArea.appendChild(canvas);
@@ -365,7 +393,7 @@ if (i === 2) {
   cover.appendChild(revealButton);
   cover.appendChild(scratchArea);
 
-    message.appendChild(cover);
+  message.appendChild(cover);
   content.style.display = "block";
 }
 
