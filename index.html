@@ -595,8 +595,15 @@ if (i === 3) {
   center.className = "radio-center";
   center.textContent = "♡";
 
-  const rightKnob = document.createElement("div");
-  rightKnob.className = "radio-knob";
+  
+const rightKnob = document.createElement("button");
+rightKnob.className = "radio-knob";
+rightKnob.style.cursor = "pointer";
+rightKnob.title = "Sintonizar Radio Daney";
+rightKnob.textContent = "♫";
+rightKnob.style.fontSize = "25px";
+rightKnob.style.color = "#704b3d";
+
 
   const speaker = document.createElement("div");
   speaker.className = "radio-speaker";
