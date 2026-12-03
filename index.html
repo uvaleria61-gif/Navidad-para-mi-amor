@@ -356,7 +356,135 @@ footer {
 .exp-success { text-align:center; color:#b8e6c9; font-weight:bold; padding:12px; }
 .exp-hidden { display:none !important; }
 @media(max-width:360px){ .expedition{padding:14px 9px}.exp-letter{width:27px}.exp-object-grid{gap:5px}.exp-object{font-size:10px}.exp-wheel-name{font-size:7px}.exp-wheel-value{font-size:10px} }
-
+/* HABITACIÓN INTERACTIVA DEL EXPEDIENTE 07 */
+.exp-room {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  border: 2px solid #8c7958;
+  border-radius: 14px;
+  margin: 14px 0;
+  background:
+    linear-gradient(90deg, transparent 49%, #ffffff08 50%, transparent 51%),
+    linear-gradient(180deg, #28384b 0 68%, #493b38 68% 100%);
+}
+.exp-room::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 32% 0;
+  background: repeating-linear-gradient(90deg, transparent 0 48px, #ffffff08 49px 50px);
+}
+.room-window {
+  position: absolute;
+  top: 18px;
+  left: 34%;
+  width: 32%;
+  height: 105px;
+  border: 7px solid #6e5b4b;
+  background: linear-gradient(145deg,#172b45,#536d87 55%,#17283c);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  color: #f5d994;
+  font-size: 22px;
+  box-shadow: 0 0 20px #8cc8ed33;
+}
+.room-window::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 100%;
+  background: #6e5b4b;
+}
+.room-bed {
+  position: absolute;
+  left: 5%;
+  bottom: 48px;
+  width: 45%;
+  height: 105px;
+  border-radius: 12px 12px 5px 5px;
+  background: linear-gradient(160deg,#8a7189,#473c5b);
+  border: 5px solid #332d40;
+  box-shadow: 8px 10px 0 #15192366;
+}
+.room-bed::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 12px;
+  height: 62px;
+  border-radius: 9px;
+  background: linear-gradient(120deg,#d6c4d5,#8c789a);
+}
+.room-pillow {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  left: 14px;
+  width: 55px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f0e2e8;
+}
+.room-rug {
+  position: absolute;
+  width: 47%;
+  height: 34px;
+  bottom: 17px;
+  left: 27%;
+  border-radius: 50%;
+  background: #9b7b5d;
+  opacity: .7;
+}
+.room-hotspot {
+  position: absolute;
+  z-index: 3;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 5px;
+  border: 1px solid #d8bd7b;
+  border-radius: 10px;
+  background: #151c2bdc;
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #080b12aa;
+  transition: transform .2s, box-shadow .2s;
+}
+.room-hotspot:active {
+  transform: scale(1.12);
+  box-shadow: 0 0 16px #e6c77d88;
+}
+.room-hotspot small {
+  display: block;
+  color: #e6c77d;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.hs-key { left: 7%; top: 20px; }
+.hs-camera { right: 8%; top: 24px; }
+.hs-book { right: 9%; top: 145px; }
+.hs-clock { left: 48%; top: 155px; }
+.hs-envelope { left: 9%; bottom: 24px; }
+.hs-drawer { right: 8%; bottom: 24px; }
+.room-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #f1d99d;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.exp-photo { cursor: zoom-in; }
+@media(max-width:420px) {
+  .exp-room { height: 300px; }
+  .room-bed { width: 48%; }
+  .room-hotspot { min-width: 43px; min-height: 43px; font-size: 22px; }
+}
 </style>
 </head>
 
@@ -787,91 +915,434 @@ function openLetter() {
 }
 
 function renderExpedition(host) {
-  const root = document.createElement('section');
-  root.className = 'expedition';
-  root.innerHTML = `
-    <div class="exp-kicker">ARCHIVO CONFIDENCIAL · ACCESO RESTRINGIDO</div>
-    <h2 class="exp-title">EXPEDIENTE 07<br>La última puerta</h2>
-    <p class="exp-copy">Has sido seleccionada para una misión especial. Alguien ha escondido un tesoro y ha dejado cinco pruebas protegiéndolo. Recupera la información, reconstruye los recuerdos y abre la última puerta.</p>
-    <div class="exp-panel"><div class="exp-kicker">ESTADO DE LA MISIÓN</div><div id="expProgress" class="exp-screen">5 ARCHIVOS BLOQUEADOS · 0/5 COMPLETADOS</div><p class="exp-muted">Explora con calma. Las pruebas no tienen límite de intentos.</p></div>
-    <div id="expStage"></div>`;
+  const root=document.createElement('section'); root.className='expedition';
+  root.innerHTML=`<div class="exp-kicker">ARCHIVO CONFIDENCIAL · ACCESO RESTRINGIDO</div><h2 class="exp-title">EXPEDIENTE 07<br>La última puerta</h2><div class="exp-screen" id="expProgress">5 ARCHIVOS · 0/5 COMPLETADOS</div><div id="expStage"></div>`;
   host.appendChild(root);
-  const stage = root.querySelector('#expStage');
-  const progress = root.querySelector('#expProgress');
-  let done = [false,false,false,false,false];
-  let clues = {camera:false,book:false,envelope:false};
-  let stage3 = {order:false,falsehood:false,date:false};
-  let dateSelected = null;
-  let wheel = [0,0,0,0,0];
-  const wheelOptions = [
-    ['1','7','12','DICIEMBRE','M','R'],
+  const stage=root.querySelector('#expStage'), progress=root.querySelector('#expProgress');
+  let done=[false,false,false,false,false];
+  let clues={camera:false,book:false,envelope:false};
+  let attempts=3,dateAttempts=3,wheel=[0,0,0,0,0];
+
+  const opts=[
+    ['1','7','12','D','M','R'],
     ['★','☾','🛸','◆','♡','✦'],
     ['HISTORIA','DESTINO','ESTRELLA','RECUERDO','ENCUENTRO','PROMESA'],
-    ['01','07','12','18/01','23','24'],
+    ['01','07','12','18','23','24'],
     ['07','12','20','23','24','31']
   ];
-  const wheelAnswer = [3,2,2,3,0];
-  function updateProgress(){
+  const correct=[3,2,2,3,0];
+
+  const btn=(label,fn,cls='exp-btn')=>{
+    const b=document.createElement('button');
+    b.className=cls; b.textContent=label; b.onclick=fn;
+    return b;
+  };
+  const panel=(html)=>{
+    stage.innerHTML=`<div class="exp-panel">${html}</div>`;
+  };
+  const ok=(s)=>{
+    const d=document.createElement('div');
+    d.className='exp-success'; d.textContent=s;
+    return d;
+  };
+  function progressUpdate(){
     const n=done.filter(Boolean).length;
-    progress.textContent=`${n===5?'MISIÓN COMPLETADA': 'ARCHIVOS DESBLOQUEADOS'} · ${n}/5 COMPLETADOS`;
+    progress.textContent=`${n}/5 ARCHIVOS COMPLETADOS · ${n===5?'MISIÓN COMPLETADA':'ACCESO EN PROGRESO'}`;
   }
-  function button(label, fn, cls='exp-btn'){
-    const b=document.createElement('button'); b.className=cls; b.textContent=label; b.onclick=fn; return b;
+  function header(n,title,copy){
+    const names=['','SEÑAL','EXPLORACIÓN','INVESTIGACIÓN','MECANISMO','AUTORIZACIÓN'];
+    return `<div class="exp-kicker">ARCHIVO 0${n} · ${names[n]}</div>
+      <h3 class="exp-title">${title}</h3><p class="exp-copy">${copy}</p>`;
   }
-  function go(next){ next(); }
-  function success(text){ const d=document.createElement('div'); d.className='exp-success'; d.textContent=text; return d; }
+  function next(label,fn){stage.appendChild(btn(label,fn));}
+
+  // PANTALLA DE INICIO
   function renderIntro(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">PRIMERA AUTORIZACIÓN</div><h3 class="exp-title">La señal interceptada</h3><p class="exp-copy">Una transmisión desconocida ha sido interceptada. El mensaje está protegido. Recupera la palabra antes de que desaparezca.</p><div class="exp-code">4 · 9 · 3 · 9 · 5 · 13 · 2 · 18 · 5</div><p class="exp-copy">CLAVE: A = 1, B = 2, C = 3… Z = 26. Introduce una letra en cada casilla.</p><div id="expLetters" class="exp-inputs"></div><p class="exp-muted" style="text-align:center">9 caracteres · se avanza automáticamente</p><div id="expFeedback"></div></div>`;
-    const wrap=stage.querySelector('#expLetters'); const inputs=[];
-    for(let i=0;i<9;i++){const inp=document.createElement('input');inp.className='exp-letter';inp.maxLength=1;inp.autocomplete='off';inp.setAttribute('aria-label',`Letra ${i+1}`);inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^a-záéíóúñ]/gi,'').slice(-1).toUpperCase();if(inp.value&&inputs[i+1])inputs[i+1].focus();});inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&inputs[i-1])inputs[i-1].focus();if(e.key==='Enter')check();});inputs.push(inp);wrap.appendChild(inp);}
-    const checkBtn=button('RECUPERAR MENSAJE',check);stage.querySelector('.exp-panel').appendChild(checkBtn);
-    function check(){const answer=inputs.map(x=>x.value).join('');const f=stage.querySelector('#expFeedback');if(answer==='DICIEMBRE'){done[0]=true;updateProgress();f.replaceChildren(success('MENSAJE RECUPERADO: DICIEMBRE. La palabra estaba oculta por una razón. El siguiente archivo está disponible.'));stage.appendChild(button('ABRIR ARCHIVO 02',renderRoom));}else{f.textContent='CÓDIGO INCORRECTO. Revisa la equivalencia de cada número.';f.className='exp-muted';}}
+    panel(`<div class="exp-kicker">MISIÓN ESPECIAL · 5 PRUEBAS</div>
+      <h3 class="exp-title">La última puerta</h3>
+      <p class="exp-copy">Alguien escondió un tesoro y protegió su ubicación con cinco archivos. Tendrás que descifrar una transmisión, explorar una habitación, reconstruir una noche, sincronizar un mecanismo y abrir la última puerta.</p>
+      <div class="exp-screen">01 ━ 02 ━ 03 ━ 04 ━ 05<br>
+      <span class="exp-muted">CINCO ARCHIVOS · UNA SOLA MISIÓN</span></div>
+      <p class="exp-muted">Puedes jugar desde tu teléfono. Explora cada pantalla con atención.</p>`);
+    next('INICIAR MISIÓN',renderSignal);
   }
+
+  // PRUEBA 1
+  function renderSignal(){
+    attempts=3;
+    panel(`${header(1,'La señal interceptada','Una transmisión desconocida fue interceptada. El mensaje está protegido por una secuencia numérica. Recupera la palabra y confirma que la has descifrado correctamente.')}
+      <div class="exp-code">4 · 9 · 3 · 9 · 5 · 13 · 2 · 18 · 5</div>
+      <p class="exp-copy">CLAVE DE CIFRADO: A = 1, B = 2, C = 3… Z = 26.</p>
+      <div id="sigInputs" class="exp-inputs"></div>
+      <div id="sigFeedback" class="exp-muted" style="text-align:center">3 intentos disponibles</div>`);
+    const wrap=stage.querySelector('#sigInputs'),fields=[];
+    for(let i=0;i<9;i++){
+      const x=document.createElement('input');
+      x.className='exp-letter'; x.maxLength=1; x.autocomplete='off';
+      x.setAttribute('aria-label',`Letra ${i+1}`);
+      x.addEventListener('input',()=>{
+        x.value=x.value.replace(/[^a-z]/gi,'').slice(-1).toUpperCase();
+        if(x.value&&fields[i+1])fields[i+1].focus();
+      });
+      x.addEventListener('keydown',e=>{
+        if(e.key==='Backspace'&&!x.value&&fields[i-1])fields[i-1].focus();
+      });
+      fields.push(x); wrap.appendChild(x);
+    }
+    next('DESCIFRAR',()=>{
+      const f=stage.querySelector('#sigFeedback');
+      if(fields.map(x=>x.value).join('')==='DICIEMBRE'){
+        confirmSignal();
+      }else{
+        attempts--;
+        f.textContent=`SEÑAL NO RECONOCIDA · ${attempts} intentos restantes`;
+        if(attempts<=0){
+          f.textContent='TRANSMISIÓN BLOQUEADA. Puedes reiniciar esta prueba.';
+          stage.appendChild(btn('REINICIAR PRUEBA',renderSignal,'exp-small-btn'));
+        }
+      }
+    });
+  }
+
+  function confirmSignal(){
+    panel(`${header(1,'Confirmación de identidad','La palabra fue recuperada. Para validar la señal, escríbela nuevamente sin espacios.')}
+      <div class="exp-code">DICIEMBRE</div>
+      <input id="sigConfirm" class="exp-letter" style="width:100%;height:46px;letter-spacing:4px" maxlength="9" placeholder="ESCRIBE LA PALABRA">
+      <div id="sigConfirmMsg" class="exp-muted"></div>`);
+    next('CONFIRMAR PALABRA',()=>{
+      const v=stage.querySelector('#sigConfirm').value.trim().toUpperCase();
+      const f=stage.querySelector('#sigConfirmMsg');
+      if(v==='DICIEMBRE'){
+        done[0]=true; progressUpdate();
+        f.replaceWith(ok('MENSAJE RECUPERADO. La palabra estaba oculta por una razón. Su significado todavía está protegido.'));
+        next('ABRIR ARCHIVO 02',renderRoom);
+      }else{
+        f.textContent='La confirmación no coincide. Inténtalo otra vez.';
+      }
+    });
+  }
+
+  // PRUEBA 2 · HABITACIÓN INTERACTIVA
   function renderRoom(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">ARCHIVO 02 · EXPLORACIÓN</div><h3 class="exp-title">La habitación de los recuerdos</h3><p class="exp-copy">Hay seis objetos que puedes investigar. Algunos contienen información. Otros solo están aquí para confundirte. Encuentra los tres fragmentos que permiten abrir el cajón.</p><div class="exp-object-grid" id="expObjects"></div><div id="expObjectInfo"></div><div class="exp-screen" id="expClueStatus">FRAGMENTOS RECUPERADOS: 0/3</div><div id="expDrawer"></div></div>`;
-    const objects=[['🗝️','Llave antigua','La llave no corresponde a ninguna cerradura de esta habitación.'],['📷','Cámara vintage','Dentro del compartimento lateral encuentras un pequeño plano con una indicación: ENTRADA A4.'],['📖','Libro antiguo','Varias palabras están subrayadas: BAJO · LA · MISMA · ESTRELLA.'],['✉️','Sobre sellado','Al romper el sello lees: “El día en que comenzó tu historia, seguido del primer mes del año: 18 · 01”.'],['🕰️','Reloj detenido','Las manecillas están trabadas. La hora no parece tener relación con el mecanismo.'],['🗄️','Cajón cerrado','Un mecanismo de recorrido protege su interior. Necesitas encontrar los tres fragmentos.']];
-    const grid=stage.querySelector('#expObjects');
-    objects.forEach((o,i)=>{const b=button('',()=>inspect(i),'exp-object');b.innerHTML=`<span>${o[0]}</span>${o[1]}`;grid.appendChild(b);});
-    function inspect(i){const info=stage.querySelector('#expObjectInfo');if(i===1)clues.camera=true;if(i===2)clues.book=true;if(i===3)clues.envelope=true;info.innerHTML=`<div class="exp-clue"><b>${objects[i][1]}</b><br>${objects[i][2]}</div>`;stage.querySelector('#expClueStatus').textContent=`FRAGMENTOS RECUPERADOS: ${Object.values(clues).filter(Boolean).length}/3`;if(i===5){if(Object.values(clues).every(Boolean)){renderMaze();}else{info.innerHTML+=`<div class="exp-muted">El cajón sigue bloqueado. Todavía faltan fragmentos por investigar.</div>`;}}}
-    stage.querySelector('#expDrawer').appendChild(button('INTENTAR ABRIR EL CAJÓN',()=>{if(Object.values(clues).every(Boolean))renderMaze();else stage.querySelector('#expObjectInfo').innerHTML='<div class="exp-clue">El mecanismo no responde. Investiga la cámara, el libro y el sobre.</div>';}));
+    panel(`${header(2,'La habitación de los recuerdos','Has llegado a un lugar donde alguien dejó información importante. Hay seis objetos que puedes investigar. Algunos contienen pistas; otros solo están aquí para confundirte. Encuentra los tres fragmentos que abren el cajón.')}
+      <div class="exp-room" id="roomScene">
+        <div class="room-window"><span>✦</span><span>✦</span><span>✦</span></div>
+        <div class="room-bed"><div class="room-pillow"></div></div>
+        <div class="room-rug"></div>
+        <button class="room-hotspot hs-key" data-o="0">🗝️<small>LLAVE</small></button>
+        <button class="room-hotspot hs-camera" data-o="1">📷<small>CÁMARA</small></button>
+        <button class="room-hotspot hs-book" data-o="2">📖<small>LIBRO</small></button>
+        <button class="room-hotspot hs-clock" data-o="3">🕰️<small>RELOJ</small></button>
+        <button class="room-hotspot hs-envelope" data-o="4">✉️<small>SOBRE</small></button>
+        <button class="room-hotspot hs-drawer" data-o="5">🗄️<small>CAJÓN</small></button>
+        <div class="room-caption">HABITACIÓN 01 · EXPLORA LOS OBJETOS</div>
+      </div>
+      <div id="roomInfo"></div>
+      <div class="exp-screen" id="clueStatus">FRAGMENTOS RECUPERADOS · 0/3</div>
+      <div id="drawerAction"></div>`);
+
+    const data=[
+      ['Llave antigua','La llave tiene una etiqueta casi borrada: «No todas las puertas necesitan una llave». No parece pertenecer a este cajón.'],
+      ['Cámara vintage','Al abrir el compartimento lateral encuentras un fragmento de un plano. En el borde se distingue una marca: A4. La cámara guarda algo más que fotografías.'],
+      ['Libro antiguo','El libro tiene cuatro palabras marcadas en páginas distintas: BAJO · LA · MISMA · ESTRELLA. El orden parece importante.'],
+      ['Reloj detenido','El reloj está detenido. Detrás de la tapa solo hay engranajes oxidados y una inscripción: «No busques la hora».'],
+      ['Sobre sellado','Rompes el sello. Dentro hay una nota: «El día en que comenzó tu historia, seguido del primer mes del año». Debajo aparecen dos espacios: __ / __.'],
+      ['Cajón cerrado','El cajón tiene un pequeño recorrido metálico. Parece necesitar tres fragmentos para liberar el mecanismo.']
+    ];
+
+    stage.querySelectorAll('.room-hotspot').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const i=+b.dataset.o,info=stage.querySelector('#roomInfo');
+        if(i===1)clues.camera=true;
+        if(i===2)clues.book=true;
+        if(i===4)clues.envelope=true;
+        info.innerHTML=`<div class="exp-clue"><b>${data[i][0]}</b><br>${data[i][1]}</div>`;
+        stage.querySelector('#clueStatus').textContent=`FRAGMENTOS RECUPERADOS · ${Object.values(clues).filter(Boolean).length}/3`;
+        if(i===5){
+          if(Object.values(clues).every(Boolean)){
+            renderMaze();
+          }else{
+            info.innerHTML+=`<p class="exp-muted">El cajón no responde. Todavía faltan fragmentos.</p>`;
+          }
+        }
+      });
+    });
+
+    stage.querySelector('#drawerAction').appendChild(btn('EXAMINAR EL CAJÓN',()=>{
+      if(Object.values(clues).every(Boolean)){
+        renderMaze();
+      }else{
+        stage.querySelector('#roomInfo').innerHTML='<div class="exp-clue">El mecanismo sigue bloqueado. Investiga la cámara, el libro y el sobre.</div>';
+      }
+    }));
   }
+
+  // LABERINTO DEL CAJÓN
   function renderMaze(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">MECANISMO DEL CAJÓN</div><h3 class="exp-title">El recorrido oculto</h3><p class="exp-copy">Los tres fragmentos ya están recuperados. Arrastra la esfera desde la entrada A4 hasta el centro marcado con 🛸. Puedes retroceder y explorar; moverte por el laberinto no consume intentos.</p><div class="exp-screen">ENTRADA A4　→　OBJETIVO 🛸</div><div class="exp-maze" id="expMaze"></div><p class="exp-muted" style="text-align:center">Mantén presionada la esfera y deslízala por los pasillos conectados.</p><div id="mazeFeedback"></div></div>`;
+    panel(`${header(2,'El recorrido oculto','Los fragmentos indican cómo comenzar. Arrastra la esfera desde A4 hasta el símbolo 🛸. Puedes retroceder y explorar los pasillos; el recorrido no consume intentos.')}
+      <div class="exp-screen">ENTRADA A4　→　OBJETIVO 🛸</div>
+      <div class="exp-maze" id="expMaze"></div>
+      <p class="exp-muted" style="text-align:center">Mantén presionada la esfera y deslízala por los pasillos.</p>
+      <div id="mazeFeedback"></div>`);
+
     const route=[[6,3],[5,3],[4,3],[4,2],[3,2],[2,2],[2,3],[2,4],[3,4],[4,4],[5,4],[5,5],[4,5],[3,5],[2,5],[1,5],[1,4],[0,4]];
     const dead=[[5,2],[5,1],[3,1],[1,3],[0,3],[6,4],[6,5],[3,6]];
-    const allowed=new Set([...route,...dead].map(p=>p.join(',')));let current=[...route[0]];let dragging=false;let mazeSolved=false;
-    const maze=stage.querySelector('#expMaze');const cells={};
-    for(let r=0;r<7;r++)for(let c=0;c<7;c++){const cell=document.createElement('div');cell.className='maze-cell';cell.dataset.pos=`${r},${c}`;if(allowed.has(`${r},${c}`))cell.classList.add(route.some(p=>p[0]===r&&p[1]===c)?'open':'dead');maze.appendChild(cell);cells[`${r},${c}`]=cell;}
-    const start=route[0];const ball=document.createElement('div');ball.className='maze-ball';cells[start.join(',')].appendChild(ball);const goal=document.createElement('span');goal.className='maze-label';goal.textContent='🛸';cells['0,4'].classList.add('goal');cells['0,4'].appendChild(goal);
-    function moveBall(e){if(!dragging||mazeSolved)return;const el=document.elementFromPoint(e.clientX,e.clientY);const cell=el&&el.closest?el.closest('.maze-cell'):null;if(!cell||!maze.contains(cell))return;const [r,c]=cell.dataset.pos.split(',').map(Number);if(Math.abs(r-current[0])+Math.abs(c-current[1])!==1)return;if(!allowed.has(`${r},${c}`))return;current=[r,c];cell.appendChild(ball);if(r===0&&c===4){mazeSolved=true;done[1]=true;updateProgress();stage.querySelector('#mazeFeedback').replaceChildren(success('CAJÓN DESBLOQUEADO. Has encontrado el recuerdo que estaba protegido.'));const img=document.createElement('img');img.src='fotos/Cajon.jpeg';img.alt='Fotografía guardada en el cajón';img.className='exp-photo';img.onerror=()=>{img.alt='No se pudo cargar fotos/Cajon.jpeg. Revisa el nombre del archivo en GitHub.';};stage.querySelector('#mazeFeedback').appendChild(img);const p=document.createElement('p');p.className='exp-copy';p.style.textAlign='center';p.textContent='«Hay recuerdos que parecen simples fotografías… hasta que descubres que esconden algo más.» — Fragmento del expediente 07';stage.querySelector('#mazeFeedback').appendChild(p);stage.querySelector('#mazeFeedback').appendChild(button('ABRIR ARCHIVO 03',renderInvestigation));}}
-    ball.addEventListener('pointerdown',e=>{dragging=true;ball.setPointerCapture(e.pointerId);e.preventDefault();});
-    ball.addEventListener('pointermove',moveBall);
-    ball.addEventListener('pointerup',()=>dragging=false);ball.addEventListener('pointercancel',()=>dragging=false);
+    const allowed=new Set([...route,...dead].map(p=>p.join(',')));
+    let current=[...route[0]],drag=false,solved=false;
+    const maze=stage.querySelector('#expMaze'),cells={};
+
+    for(let r=0;r<7;r++)for(let c=0;c<7;c++){
+      const cell=document.createElement('div');
+      cell.className='maze-cell'; cell.dataset.pos=`${r},${c}`;
+      if(allowed.has(`${r},${c}`)){
+        cell.classList.add(route.some(p=>p[0]===r&&p[1]===c)?'open':'dead');
+      }
+      maze.appendChild(cell); cells[`${r},${c}`]=cell;
+    }
+
+    const ball=document.createElement('div');
+    ball.className='maze-ball'; cells[current.join(',')].appendChild(ball);
+    cells['0,4'].classList.add('goal');
+    const goal=document.createElement('span');
+    goal.className='maze-label'; goal.textContent='🛸';
+    cells['0,4'].appendChild(goal);
+
+    function move(e){
+      if(!drag||solved)return;
+      const el=document.elementFromPoint(e.clientX,e.clientY);
+      const cell=el&&el.closest?el.closest('.maze-cell'):null;
+      if(!cell||!maze.contains(cell))return;
+      const [r,c]=cell.dataset.pos.split(',').map(Number);
+      if(Math.abs(r-current[0])+Math.abs(c-current[1])!==1)return;
+      if(!allowed.has(`${r},${c}`))return;
+      current=[r,c]; cell.appendChild(ball);
+
+      if(r===0&&c===4){
+        solved=true; done[1]=true; progressUpdate();
+        const f=stage.querySelector('#mazeFeedback');
+        f.replaceChildren(ok('CAJÓN DESBLOQUEADO · ARCHIVO FOTOGRÁFICO RECUPERADO'));
+        const img=document.createElement('img');
+        img.src='fotos/Cajon.jpeg';
+        img.alt='Fotografía guardada en el cajón';
+        img.className='exp-photo';
+        img.onerror=()=>{img.alt='No se pudo cargar fotos/Cajon.jpeg. Revisa el nombre exacto del archivo en GitHub.';};
+        f.appendChild(img);
+        const p=document.createElement('p');
+        p.className='exp-copy'; p.style.textAlign='center';
+        p.textContent='«Hay recuerdos que parecen simples fotografías… hasta que descubres que esconden algo más.» — Fragmento del expediente 07';
+        f.appendChild(p);
+        f.appendChild(btn('ABRIR ARCHIVO 03',renderInvestigation));
+      }
+    }
+    ball.addEventListener('pointerdown',e=>{drag=true;ball.setPointerCapture(e.pointerId);e.preventDefault();});
+    ball.addEventListener('pointermove',move);
+    ball.addEventListener('pointerup',()=>drag=false);
+    ball.addEventListener('pointercancel',()=>drag=false);
   }
+
+  // PRUEBA 3 · INVESTIGACIÓN
   function renderInvestigation(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">ARCHIVO 03 · INVESTIGACIÓN</div><h3 class="exp-title">La noche del 07</h3><p class="exp-copy">Hay recuerdos que permanecen guardados incluso cuando nadie habla de ellos. Una noche reunió varias historias. Los registros están incompletos y los testimonios no cuentan toda la verdad. Reconstruye lo sucedido y descubre la fecha. No confíes en una sola pista.</p><div class="exp-photo-crops"><div class="exp-crop left" role="img" aria-label="Fragmento de una fotografía del expediente"></div><div class="exp-crop right" role="img" aria-label="Otro fragmento de la fotografía del expediente"></div></div><p class="exp-muted">REGISTRO VISUAL: dos fragmentos recuperados del mismo archivo fotográfico.</p><div id="investigationTasks"></div></div>`;
+    panel(`${header(3,'La noche del 07','Hay recuerdos que permanecen guardados incluso cuando nadie habla de ellos. Una noche reunió varias historias: una celebración, una familia y un acontecimiento que marcó un comienzo. Los registros están incompletos. Reconstruye lo sucedido y descubre la fecha. No confíes en una sola pista.')}
+      <div class="exp-photo-crops"><div class="exp-crop left"></div><div class="exp-crop right"></div></div>
+      <p class="exp-muted">REGISTRO VISUAL · DOS FRAGMENTOS DEL MISMO ARCHIVO</p>
+      <div id="investigationTasks"></div>`);
+
     const tasks=stage.querySelector('#investigationTasks');
-    const order=['La persona que llegó a casa de Daney','Conoció a parte de su familia','Compartió la celebración y bailó','Terminó guardando aquella noche como un recuerdo especial'];
-    const shuffled=[order[2],order[0],order[3],order[1]];
-    let list=[...shuffled];
-    tasks.innerHTML=`<div class="exp-clue"><b>DOCUMENTO A · TESTIMONIO ANÓNIMO</b><br>“Todavía me acuerdo de esa noche... Me tocó hacerte el favor de quedarme para que pudieras pasar la noche aquí. Al principio pensé que sería solamente eso, un favor y ya… pero terminó siendo una noche de celebración, música y baile. Quién iba a pensar que ese pequeño favor terminaría formando parte de uno de sus recuerdos más bonitos”.<br><span class="exp-muted">— Testimonio incorporado al expediente</span></div><div class="exp-clue"><b>FRAGMENTO PERSONAL</b><br>“Aquella noche, una casa se convirtió en nuestro primer recuerdo de diciembre. Fui yo quien llegó a tu casa, quien tuvo la oportunidad de compartir con tu familia, conocer un poquito más de tu mundo, bailar y celebrar contigo. Entre luces, música y personas que me recibieron con cariño, viví una noche que guardo con muchísimo amor. Quizás para los demás fue una celebración más, pero para mí fue el comienzo de un recuerdo que siempre voy a querer conservar.”</div><h4 style="color:#e8d29b">FRAGMENTO 1 · Ordena los acontecimientos</h4><p class="exp-muted">Usa las flechas para ordenar los cuatro hechos de principio a fin.</p><div id="expOrder" class="exp-order"></div><div id="orderFeedback"></div><h4 style="color:#e8d29b">FRAGMENTO 2 · Detecta la declaración falsa</h4><div class="exp-options" id="falseOptions"></div><div id="falseFeedback"></div><h4 style="color:#e8d29b">FRAGMENTO 3 · Reconstruye la fecha</h4><p class="exp-copy">El registro confirma el año 2023 y el mes de diciembre. Los apuntes temporales indican que ocurrió un jueves y que el número del día era primo. Selecciona el día correcto.</p><div class="exp-calendar" id="expDateGrid"></div><div id="dateFeedback"></div>`;
-    function drawOrder(){const el=tasks.querySelector('#expOrder');el.innerHTML='';list.forEach((v,i)=>{const row=document.createElement('div');row.className='exp-order-item';const span=document.createElement('span');span.textContent=`${i+1}. ${v}`;row.appendChild(span);const controls=document.createElement('span');const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[list[i-1],list[i]]=[list[i],list[i-1]];drawOrder();};const down=document.createElement('button');down.textContent='↓';down.disabled=i===list.length-1;down.onclick=()=>{[list[i+1],list[i]]=[list[i],list[i+1]];drawOrder();};controls.append(up,down);row.appendChild(controls);el.appendChild(row);});}
-    drawOrder();const orderBtn=button('VALIDAR CRONOLOGÍA',()=>{const correct=list.every((v,i)=>v===order[i]);const f=tasks.querySelector('#orderFeedback');if(correct){stage3.order=true;f.replaceChildren(success('CRONOLOGÍA RECONSTRUIDA. Fragmento 1 autorizado.'));}else{f.textContent='El orden todavía no coincide con los registros. Vuelve a revisar los hechos.';f.className='exp-muted';}});tasks.querySelector('#expOrder').after(orderBtn);
-    const statements=['La persona que llegó aquella noche era quien tenía la intención de pasar la noche en casa de Daney.','Un amigo del grupo tuvo que quedarse para hacer posible que aquella visita pudiera pasar la noche allí.','La persona que recibió la visita terminó compartiendo tiempo con su familia y participando en la celebración.','El amigo del grupo fue quien llegó a casa de Daney para pasar la noche, mientras la otra persona tuvo que quedarse para hacerle el favor.'];
-    const opts=tasks.querySelector('#falseOptions');statements.forEach((s,i)=>{const b=button(`${String(i+1).padStart(2,'0')} · ${s}`,()=>{opts.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');if(i===3){stage3.falsehood=true;tasks.querySelector('#falseFeedback').replaceChildren(success('CONTRADICCIÓN DETECTADA. La declaración 04 es falsa. Fragmento 2 autorizado.'));}else{stage3.falsehood=false;tasks.querySelector('#falseFeedback').textContent='La declaración seleccionada sí coincide con los testimonios.';tasks.querySelector('#falseFeedback').className='exp-muted';}},'exp-option');opts.appendChild(b);});
-    const dateGrid=tasks.querySelector('#expDateGrid');for(let d=1;d<=31;d++){const b=button(String(d),()=>{dateSelected=d;dateGrid.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');if(d===7){stage3.date=true;tasks.querySelector('#dateFeedback').replaceChildren(success('FECHA RECONSTRUIDA: 07 · DICIEMBRE · 2023. Fragmento 3 autorizado.'));if(stage3.order&&stage3.falsehood){done[2]=true;updateProgress();tasks.querySelector('#dateFeedback').appendChild(button('CASO RESUELTO · ABRIR ARCHIVO 04',renderWheels));}}else{stage3.date=false;tasks.querySelector('#dateFeedback').textContent='Ese día no cumple todas las condiciones del registro.';tasks.querySelector('#dateFeedback').className='exp-muted';}},'exp-date');dateGrid.appendChild(b);}
+    const order=[
+      'La persona que llegó a casa de Daney',
+      'Conoció a parte de su familia',
+      'Compartió la celebración y bailó',
+      'Guardó aquella noche como un recuerdo especial'
+    ];
+    let list=[order[2],order[0],order[3],order[1]];
+    let parts={order:false,falsehood:false,date:false};
+
+    tasks.innerHTML=`
+      <div class="exp-clue"><b>DOCUMENTO A · REGISTRO DE GRADUACIÓN</b><br>La celebración correspondía a un logro importante de la persona que vivía en aquella casa. El archivo confirma el acontecimiento, pero la fecha está incompleta.</div>
+      <div class="exp-clue"><b>DOCUMENTO B · TESTIMONIO ANÓNIMO</b><br>«Todavía me acuerdo de esa noche... Me tocó hacerte el favor de quedarme para que pudieras pasar la noche aquí. Al principio pensé que sería solamente eso, un favor y ya… pero terminó siendo una noche de celebración, música y baile. Quién iba a pensar que ese pequeño favor terminaría formando parte de uno de sus recuerdos más bonitos».<br><span class="exp-muted">— Testimonio incorporado al expediente</span></div>
+      <div class="exp-clue"><b>DOCUMENTO C · REGISTRO DEL EVENTO</b><br>«La ciudad repitió una costumbre de luces pequeñas. Las fachadas conservaron destellos hasta entrada la noche. El registro no guarda el día exacto: solo indica que ocurrió durante la primera semana del último mes del año».</div>
+      <div class="exp-clue"><b>FRAGMENTO PERSONAL</b><br>«Aquella noche, una casa se convirtió en nuestro primer recuerdo de diciembre. Fui yo quien llegó a tu casa, quien tuvo la oportunidad de compartir con tu familia, conocer un poquito más de tu mundo, bailar y celebrar contigo. Entre luces, música y personas que me recibieron con cariño, viví una noche que guardo con muchísimo amor. Quizás para los demás fue una celebración más, pero para mí fue el comienzo de un recuerdo que siempre voy a querer conservar».</div>
+      <h4 style="color:#e8d29b">FRAGMENTO 1 · ORDENA LOS ACONTECIMIENTOS</h4>
+      <div id="expOrder" class="exp-order"></div><div id="orderFeedback"></div>
+      <h4 style="color:#e8d29b">FRAGMENTO 2 · DETECTA LA DECLARACIÓN FALSA</h4>
+      <div id="falseOptions" class="exp-options"></div><div id="falseFeedback"></div>
+      <h4 style="color:#e8d29b">FRAGMENTO 3 · RECONSTRUYE LA FECHA</h4>
+      <p class="exp-copy">Los dos fragmentos fotográficos esconden una palabra de seis letras. Al unirlas se obtiene el día de la semana. El registro confirma el año 2023 y diciembre. La fecha fue un jueves y el número del día era primo. Selecciona el día correcto.</p>
+      <div class="exp-calendar" id="expDateGrid"></div><div id="dateFeedback"></div>`;
+
+    function drawOrder(){
+      const el=tasks.querySelector('#expOrder'); el.innerHTML='';
+      list.forEach((v,i)=>{
+        const row=document.createElement('div'); row.className='exp-order-item';
+        const s=document.createElement('span'); s.textContent=`${i+1}. ${v}`;
+        const controls=document.createElement('span');
+        const up=document.createElement('button'); up.textContent='↑'; up.disabled=i===0;
+        up.onclick=()=>{[list[i-1],list[i]]=[list[i],list[i-1]];drawOrder();};
+        const dn=document.createElement('button'); dn.textContent='↓'; dn.disabled=i===3;
+        dn.onclick=()=>{[list[i+1],list[i]]=[list[i],list[i+1]];drawOrder();};
+        controls.append(up,dn); row.append(s,controls); el.appendChild(row);
+      });
+    }
+    drawOrder();
+    tasks.querySelector('#expOrder').after(btn('VALIDAR CRONOLOGÍA',()=>{
+      const f=tasks.querySelector('#orderFeedback');
+      if(list.every((v,i)=>v===order[i])){
+        parts.order=true;
+        f.replaceChildren(ok('CRONOLOGÍA RECONSTRUIDA · FRAGMENTO 1 AUTORIZADO'));
+      }else{
+        f.textContent='El orden no coincide con los registros. Vuelve a revisar los documentos.';
+        f.className='exp-muted';
+      }
+      checkCaseComplete();
+    }));
+
+    const statements=[
+      'La persona que llegó aquella noche era quien tenía la intención de pasar la noche en casa de Daney.',
+      'Un amigo del grupo tuvo que quedarse para hacer posible que aquella visita pudiera pasar la noche allí.',
+      'La persona que recibió la visita terminó compartiendo tiempo con su familia y participando en la celebración.',
+      'El amigo del grupo fue quien llegó a casa de Daney para pasar la noche, mientras la otra persona tuvo que quedarse para hacerle el favor.'
+    ];
+    const optsHost=tasks.querySelector('#falseOptions');
+    statements.forEach((s,i)=>{
+      const b=btn(`${String(i+1).padStart(2,'0')} · ${s}`,()=>{
+        optsHost.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));
+        b.classList.add('selected');
+        const f=tasks.querySelector('#falseFeedback');
+        if(i===3){
+          parts.falsehood=true;
+          f.replaceChildren(ok('CONTRADICCIÓN DETECTADA · FRAGMENTO 2 AUTORIZADO'));
+        }else{
+          parts.falsehood=false;
+          f.textContent='Esta declaración coincide con los testimonios. Busca la contradicción.';
+          f.className='exp-muted';
+        }
+        checkCaseComplete();
+      },'exp-option');
+      optsHost.appendChild(b);
+    });
+
+    const grid=tasks.querySelector('#expDateGrid');
+    for(let d=1;d<=31;d++){
+      const b=btn(String(d),()=>{
+        grid.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));
+        b.classList.add('selected');
+        const f=tasks.querySelector('#dateFeedback');
+        if(d===7){
+          parts.date=true;
+          f.replaceChildren(ok('FECHA RECONSTRUIDA · 07 · DICIEMBRE · 2023 · FRAGMENTO 3 AUTORIZADO'));
+        }else{
+          dateAttempts--;
+          f.textContent=`Esa fecha no cumple las condiciones. ${dateAttempts} intentos restantes.`;
+          f.className='exp-muted';
+          if(dateAttempts<=0){
+            f.textContent='Registro temporal bloqueado. Puedes reiniciar la selección.';
+            f.appendChild(btn('REINICIAR SELECCIÓN',renderInvestigation,'exp-small-btn'));
+          }
+        }
+        checkCaseComplete();
+      },'exp-date');
+      grid.appendChild(b);
+    }
+
+    function checkCaseComplete(){
+      if(parts.order&&parts.falsehood&&parts.date){
+        done[2]=true; progressUpdate();
+        const f=tasks.querySelector('#dateFeedback');
+        if(!tasks.querySelector('#openWheels')){
+          const go=btn('CASO RESUELTO · ABRIR ARCHIVO 04',renderWheels);
+          go.id='openWheels'; f.appendChild(go);
+        }
+      }
+    }
   }
+
+  // PRUEBA 4 · CINCO RUEDAS
   function renderWheels(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">ARCHIVO 04 · MECANISMO DE SEGURIDAD</div><h3 class="exp-title">Código de las cinco llaves</h3><p class="exp-copy">Ajusta las cinco ruedas. Algunas están conectadas: observa cómo reaccionan los engranajes y encuentra la sincronización correcta.</p><div class="exp-clue"><b>REGISTRO DE MANTENIMIENTO</b><br>01. SÍMBOLO está conectado con IDENTIDAD: cada movimiento de SÍMBOLO hace avanzar IDENTIDAD una posición.<br>02. REFERENCIA está conectada con DESTINO: cada movimiento de REFERENCIA hace retroceder DESTINO una posición.<br>03. ORIGEN funciona de manera independiente. DESTINO puede ajustarse manualmente además de responder a REFERENCIA.</div><div class="exp-wheels" id="expWheels"></div><div class="exp-screen" id="wheelScreen">SISTEMA EN ESPERA · SIN SINCRONIZAR</div><div id="wheelFeedback"></div></div>`;
-    const names=['ORIGEN','SÍMBOLO','REFERENCIA','IDENTIDAD','DESTINO'];const wheelHost=stage.querySelector('#expWheels');
-    function rotate(i,dir,linked=true){wheel[i]=(wheel[i]+dir+6)%6;if(linked&&i===1)wheel[3]=(wheel[3]+dir+6)%6;if(linked&&i===2)wheel[4]=(wheel[4]-dir+6)%6;draw();stage.querySelector('#wheelScreen').textContent='AJUSTE MANUAL · SISTEMA PENDIENTE';}
-    function draw(){wheelHost.innerHTML='';names.forEach((n,i)=>{const box=document.createElement('div');box.className='exp-wheel';const name=document.createElement('div');name.className='exp-wheel-name';name.textContent=n;const up=button('▲',()=>rotate(i,-1),'');up.className='';up.style.cssText='width:100%;background:#34465b;color:white;border:0;border-radius:6px;padding:5px 0;margin:3px 0';const val=document.createElement('div');val.className='exp-wheel-value';val.textContent=wheelOptions[i][wheel[i]];const down=button('▼',()=>rotate(i,1),'');down.className='';down.style.cssText=up.style.cssText;const hint=document.createElement('div');hint.className='exp-wheel-help';hint.textContent=i===1?'↔ Rueda 4':i===2?'↔ Rueda 5':'Giro libre';box.append(name,up,val,down,hint);wheelHost.appendChild(box);});}
-    draw();stage.appendChild(button('SINCRONIZAR SISTEMA',()=>{if(wheel.every((v,i)=>v===wheelAnswer[i])){done[3]=true;updateProgress();stage.querySelector('#wheelScreen').textContent='SINCRONIZACIÓN COMPLETADA · ACCESO AUTORIZADO';stage.querySelector('#wheelFeedback').replaceChildren(success('Las cinco ruedas están sincronizadas. La última puerta está disponible.'),button('ABRIR ARCHIVO 05',renderFinal));}else{stage.querySelector('#wheelScreen').textContent='ERROR DE SINCRONIZACIÓN · REVISE LAS POSICIONES';}},'exp-btn'));
+    wheel=[0,0,0,0,0];
+    panel(`${header(4,'Código de las cinco llaves','Ajusta las cinco ruedas mecánicas. Algunas están conectadas: cada movimiento puede alterar otra posición. Encuentra la sincronización correcta.')}
+      <div class="exp-clue"><b>REGISTRO DE MANTENIMIENTO</b><br>
+      01. SÍMBOLO está conectado con IDENTIDAD: cada movimiento de SÍMBOLO hace avanzar IDENTIDAD una posición.<br>
+      02. REFERENCIA está conectada con DESTINO: cada movimiento de REFERENCIA hace retroceder DESTINO una posición.<br>
+      03. ORIGEN funciona de manera independiente. DESTINO también puede ajustarse manualmente.<br>
+      <span class="exp-muted">REGISTROS RECUPERADOS: DICIEMBRE · 🛸 · BAJO LA MISMA ESTRELLA · 18/01 · 07/12/2023</span></div>
+      <div class="exp-wheels" id="expWheels"></div>
+      <div class="exp-screen" id="wheelScreen">SISTEMA EN ESPERA · SIN SINCRONIZAR</div>
+      <div id="wheelFeedback"></div>`);
+
+    const names=['ORIGEN','SÍMBOLO','REFERENCIA','IDENTIDAD','DESTINO'];
+    const wh=stage.querySelector('#expWheels');
+
+    function draw(){
+      wh.innerHTML='';
+      names.forEach((n,i)=>{
+        const box=document.createElement('div'); box.className='exp-wheel';
+        const name=document.createElement('div'); name.className='exp-wheel-name'; name.textContent=n;
+        const up=btn('▲',()=>rotate(i,-1),'');
+        up.style.cssText='width:100%;background:#34465b;color:white;border:0;border-radius:6px;padding:6px 0;margin:3px 0';
+        const val=document.createElement('div'); val.className='exp-wheel-value'; val.textContent=opts[i][wheel[i]];
+        const dn=btn('▼',()=>rotate(i,1),''); dn.style.cssText=up.style.cssText;
+        const hint=document.createElement('div'); hint.className='exp-wheel-help';
+        hint.textContent=i===1?'↔ IDENTIDAD':i===2?'↔ DESTINO':'GIRO LIBRE';
+        box.append(name,up,val,dn,hint); wh.appendChild(box);
+      });
+    }
+    function rotate(i,dir){
+      wheel[i]=(wheel[i]+dir+6)%6;
+      if(i===1)wheel[3]=(wheel[3]+dir+6)%6;
+      if(i===2)wheel[4]=(wheel[4]-dir+6)%6;
+      draw();
+      stage.querySelector('#wheelScreen').textContent='AJUSTE MANUAL · SISTEMA PENDIENTE';
+    }
+    draw();
+    next('SINCRONIZAR SISTEMA',()=>{
+      const screen=stage.querySelector('#wheelScreen'),f=stage.querySelector('#wheelFeedback');
+      if(wheel.every((v,i)=>v===correct[i])){
+        done[3]=true; progressUpdate();
+        screen.textContent='SINCRONIZACIÓN COMPLETADA · ACCESO AUTORIZADO';
+        f.replaceChildren(ok('Las cinco ruedas están sincronizadas. La última puerta está disponible.'),btn('ABRIR ARCHIVO 05',renderFinal));
+      }else{
+        screen.textContent='ERROR DE SINCRONIZACIÓN · REVISE LAS POSICIONES';
+        f.textContent='El mecanismo no revela cuál rueda está fuera de lugar.';
+        f.className='exp-muted';
+      }
+    });
   }
+
+  // PRUEBA 5 · PUERTA FINAL
   function renderFinal(){
-    stage.innerHTML=`<div class="exp-panel"><div class="exp-kicker">ARCHIVO 05 · AUTORIZACIÓN FINAL</div><h3 class="exp-title">La última puerta</h3><p class="exp-copy">Has llegado al final. Introduce los tres elementos recuperados durante la misión, en el orden correcto, para abrir la puerta.</p><label class="exp-copy">PALABRA RECUPERADA</label><input id="finalWord" class="exp-letter" style="width:100%;height:42px;text-align:center;letter-spacing:2px" placeholder="MES"><label class="exp-copy">SÍMBOLO</label><select id="finalSymbol" style="width:100%;padding:11px;background:#111824;color:#f2d99b;border:1px solid #66788d;border-radius:8px"><option value="">Selecciona el símbolo</option><option>★</option><option>☾</option><option>🛸</option><option>◆</option><option>♡</option><option>✦</option></select><label class="exp-copy">FECHA RECONSTRUIDA</label><input id="finalDate" style="width:100%;padding:11px;background:#111824;color:#f2d99b;border:1px solid #66788d;border-radius:8px" placeholder="DD/MM/AAAA"><div id="finalFeedback"></div></div>`;
-    stage.appendChild(button('AUTORIZAR APERTURA',()=>{const w=stage.querySelector('#finalWord').value.trim().toUpperCase();const s=stage.querySelector('#finalSymbol').value;const d=stage.querySelector('#finalDate').value.trim();const f=stage.querySelector('#finalFeedback');if(w==='DICIEMBRE'&&s==='🛸'&&d==='07/12/2023'){done[4]=true;updateProgress();stage.innerHTML=`<div class="exp-panel" style="text-align:center"><div class="exp-kicker">ACCESO AUTORIZADO</div><h2 class="exp-title" style="font-size:29px">MISIÓN COMPLETADA</h2><div class="exp-screen" style="font-size:22px">✦ TESORO LOCALIZADO ✦</div><p class="exp-copy">Has seguido cada pista, reconstruido cada recuerdo y llegado hasta el final.</p><h3 class="exp-title">Tu tesoro te espera...</h3><p class="exp-copy">Busca en el <b style="color:#f2d99b">escritorio de mi casa</b>. Allí encontrarás tu sorpresa. 💛</p><div class="exp-success">FIN DEL EXPEDIENTE 07</div></div>`;}else{f.textContent='AUTORIZACIÓN DENEGADA. Revisa los tres elementos y su orden.';f.className='exp-muted';}},'exp-btn'));
+    panel(`${header(5,'La última puerta','Has llegado al último panel. Introduce los tres elementos recuperados durante la misión, en el orden correcto, para autorizar la apertura.')}
+      <label class="exp-copy">01 · PALABRA RECUPERADA</label>
+      <input id="finalWord" class="exp-letter" style="width:100%;height:44px;letter-spacing:3px" placeholder="MES">
+      <label class="exp-copy">02 · SÍMBOLO OCULTO</label>
+      <select id="finalSymbol" style="width:100%;padding:11px;background:#111824;color:#f2d99b;border:1px solid #66788d;border-radius:8px">
+        <option value="">Selecciona el símbolo</option><option>★</option><option>☾</option><option>🛸</option><option>◆</option><option>♡</option><option>✦</option>
+      </select>
+      <label class="exp-copy">03 · FECHA DEL RECUERDO</label>
+      <input id="finalDate" style="width:100%;padding:11px;background:#111824;color:#f2d99b;border:1px solid #66788d;border-radius:8px" placeholder="DD/MM/AAAA">
+      <div id="finalFeedback"></div>`);
+
+    next('AUTORIZAR APERTURA',()=>{
+      const w=stage.querySelector('#finalWord').value.trim().toUpperCase();
+      const s=stage.querySelector('#finalSymbol').value;
+      const d=stage.querySelector('#finalDate').value.trim();
+      const f=stage.querySelector('#finalFeedback');
+
+      if(w==='DICIEMBRE'&&s==='🛸'&&d==='07/12/2023'){
+        done[4]=true; progressUpdate();
+        panel(`<div class="exp-kicker">ACCESO AUTORIZADO</div>
+          <h2 class="exp-title" style="font-size:29px">MISIÓN COMPLETADA</h2>
+          <div class="exp-screen" style="font-size:22px">✦ TESORO LOCALIZADO ✦</div>
+          <p class="exp-copy">Has seguido cada pista, reconstruido cada recuerdo y llegado hasta el final.</p>
+          <h3 class="exp-title">Tu tesoro te espera...</h3>
+          <p class="exp-copy">Busca en el <b style="color:#f2d99b">escritorio de mi casa</b>. Allí encontrarás tu sorpresa. 💛</p>
+          <div class="exp-success">FIN DEL EXPEDIENTE 07</div>`);
+      }else{
+        f.textContent='AUTORIZACIÓN DENEGADA. Revisa los tres elementos y su orden.';
+        f.className='exp-muted';
+      }
+    });
   }
+
   renderIntro();
 }
 
